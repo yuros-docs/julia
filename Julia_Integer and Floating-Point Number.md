@@ -1,5 +1,5 @@
 ---
-date: 2026-12-27T23:40:00+07:00
+date: 2026-12-27T18:40:00+07:00
 title: "Julia: Integers and Floating-Point Numbers"
 group: "Julia"
 sorts: 19
