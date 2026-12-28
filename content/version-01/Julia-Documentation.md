@@ -5,7 +5,7 @@ group: "Julia"
 sorts: 1
 terms: "Programing"
 owner: "Labib Agus Priambodo"
-description: "Guide to writing and acces sing Julia's built-in docstrings using M arkdown and the @doc macro.:
+description: "Guide to writing and acces sing Julia's built-in docstrings using M arkdown and the @doc macro."
 ---
 
 ## General
