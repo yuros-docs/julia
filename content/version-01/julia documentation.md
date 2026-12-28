@@ -1,5 +1,5 @@
 ---
-date: 2026-12-24T09:00:00+07:00
+date: 2026-12-24 14:00:00+07:00
 title: "Julia Documentation"
 group: "Julia"
 sorts: 31
