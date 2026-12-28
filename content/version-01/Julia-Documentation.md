@@ -1,11 +1,11 @@
 ---
 date: 2026-12-26 14:00:00+07:00
-title: Julia Documentation
-group: Julia
+title: "Julia Documentation"
+group: "Julia"
 sorts: 1
-terms: Programing
-owner: Labib Agus Priambodo
-description: Guide to writing and acces sing Julia's built-in docstrings using M arkdown and the @doc macro.
+terms: "Programing"
+owner: "Labib Agus Priambodo"
+description: "Guide to writing and acces sing Julia's built-in docstrings using M arkdown and the @doc macro.:
 ---
 
 ## General
