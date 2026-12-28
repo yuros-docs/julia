@@ -1,6 +1,6 @@
 ---
 date: 2026-12-24T09:00:00+07:00
-title: "Julia Documentation"
+title: "Julia Manual Documentation"
 group: "Julia"
 sorts: 31
 terms: "Programing"
