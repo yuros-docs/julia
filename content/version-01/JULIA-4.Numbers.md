@@ -1,0 +1,304 @@
+---
+date: 2026-12-29T09:00:00+07:00
+title: "Julia Language (Base Numbers)"
+group: "Julia"
+sorts: 4
+terms: "programing"
+owner: Insan Muliananda Hafiizh
+description: "Documentation on Julia Base standard numeric types, booleans, and number formatting functions with five extra examples."
+---
+
+# Julian Numbers
+
+## General
+Halaman **Base Numbers** pada dokumentasi Julia membahas hierarki tipe numerik standar di bawah `Number` (baik tipe abstrak maupun tipe konkret seperti integer, floating-point, boolean, rasional, irasional, dan bilangan kompleks), serta fungsi format data angka seperti `digits`, `digits!`, `bitstring`, dan `parse`.
+
+## Attributes
+| Tipe / Fungsi | Pengertian |
+|---|---|
+| `Number` | Supertype abstrak induk untuk semua tipe numerik di Julia |
+| `Real` | Subtipe abstrak `Number` untuk bilangan riil |
+| `AbstractFloat` | Subtipe abstrak `Real` untuk bilangan floating-point (`Float16`, `Float32`, `Float64`, `BigFloat`) |
+| `Integer` | Subtipe abstrak `Real` untuk bilangan bulat (`Bool`, `Signed`, `Unsigned`) |
+| `Int` / `UInt` | Tipe integer bertanda/tidak bertanda sesuai ukuran kata sistem (`Sys.WORD_SIZE`, 32-bit atau 64-bit) |
+| `BigInt` / `BigFloat` | Tipe integer dan floating-point dengan presisi arbitrer |
+| `Bool` | Tipe boolean (`true` dan `false`) yang merupakan subtipe `Integer` (`1` dan `0`) |
+| `Rational` / `Irrational` / `Complex` | Tipe bilangan rasional (`Rational{T}`), irasional eksak (`Irrational{sym}`), dan kompleks (`Complex{T}`) |
+| `digits()` / `digits!()` | Mengembalikan atau mengisi array berisi digit angka dalam basis tertentu |
+| `bitstring()` | Mengembalikan representasi bit literal dari tipe primitif dalam urutan big-endian |
+| `parse()` | Mengurai string menjadi tipe data angka tertentu |
+
+## Examples
+
+### 1. Tipe `Integer` dan `isinteger()`
+Pemeriksaan tipe `Integer` dan fungsi `isinteger()` pada nilai integer maupun float.
+
+#### Contoh asli
+```julia
+42 isa Integer
+1.0 isa Integer
+isinteger(1.0)
+```
+
+#### 5 contoh tambahan
+**1.**
+```julia
+100 isa Integer
+```
+
+**2.**
+```julia
+2.5 isa Integer
+```
+
+**3.**
+```julia
+isinteger(5.0)
+```
+
+**4.**
+```julia
+isinteger(3.14)
+```
+
+**5.**
+```julia
+-7 isa Integer
+```
+
+### 2. Tipe `Unsigned` (`UInt8`, `Int`, `unsigned()`)
+Bilangan bulat tak bertanda dicetak dan diinput dalam format heksadesimal dengan awalan `0x`.
+
+#### Contoh asli
+```julia
+typemax(UInt8)
+Int(0x00d)
+unsigned(true)
+```
+
+#### 5 contoh tambahan
+**1.**
+```julia
+typemax(UInt16)
+```
+
+**2.**
+```julia
+Int(0x10)
+```
+
+**3.**
+```julia
+unsigned(false)
+```
+
+**4.**
+```julia
+0x07 == 7
+```
+
+**5.**
+```julia
+UInt(15) === 0x000000000000000f
+```
+
+### 3. Notasi Ilmiah & Array Bertipe (`Float32` & `Float64`)
+Penulisan eksponen notasi ilmiah menggunakan `f` untuk `Float32` serta `e` atau `E` untuk `Float64`, dan spesifikasi tipe elemen pada literal/comprehension array.
+
+#### Contoh asli
+```julia
+2f3 === 2.0f0 * 10^3 === Float32(2_000)
+Float32[1,4,9] == Float32[i^2 for i in 1:3]
+1.0 isa Float64
+2e3 === 2.0E3 === 2.0 * 10^3
+2.0 * 10^19 < 0
+2e19 > 0
+```
+
+#### 5 contoh tambahan
+**1.**
+```julia
+5f2 === 5.0f0 * 10^2
+```
+
+**2.**
+```julia
+Float32[1, 2, 3] == Float32[i for i in 1:3]
+```
+
+**3.**
+```julia
+3.5 isa Float64
+```
+
+**4.**
+```julia
+1e4 === 1.0E4
+```
+
+**5.**
+```julia
+1e19 > 0
+```
+
+### 4. Tipe `Bool` sebagai Subtipe `Integer` dan Operasi Perbandingan
+Nilai `false` sama dengan `0` dan `true` sama dengan `1`, sedangkan `false` berlaku sebagai nol perkalian kuat terhadap `NaN` dan `Inf`.
+
+#### Contoh asli
+```julia
+[true, false] == [1, 0]
+42.0 + true
+0 .* (NaN, Inf, -Inf)
+false .* (NaN, Inf, -Inf)
+[1 2 3 4 5] .< pi
+map(>(pi), [1 2 3 4 5])
+```
+
+#### 5 contoh tambahan
+**1.**
+```julia
+[true, true] == [1, 1]
+```
+
+**2.**
+```julia
+10.0 + false
+```
+
+**3.**
+```julia
+false * NaN
+```
+
+**4.**
+```julia
+[10, 20, 30] .> 15
+```
+
+**5.**
+```julia
+map(<(3), [1, 2, 3, 4])
+```
+
+### 5. `digits()`
+Mengembalikan array berisi digit dari bilangan bulat `n` pada basis (`base`) dan panjang padding (`pad`) tertentu.
+
+#### Contoh asli
+```julia
+digits(10)
+digits(10, base = 2)
+digits(-256, base = 10, pad = 5)
+n = rand(-999:999)
+n == evalpoly(13, digits(n, base = 13))
+```
+
+#### 5 contoh tambahan
+**1.**
+```julia
+digits(25)
+```
+
+**2.**
+```julia
+digits(8, base = 2)
+```
+
+**3.**
+```julia
+digits(7, base = 10, pad = 4)
+```
+
+**4.**
+```julia
+digits(15, base = 16)
+```
+
+**5.**
+```julia
+digits(0)
+```
+
+### 6. `digits!()`
+Mengisi array yang sudah ada dengan digit bilangan bulat `n` dalam basis tertentu.
+
+#### Contoh asli
+```julia
+digits!([2, 2, 2, 2], 10, base = 2)
+digits!([2, 2, 2, 2, 2, 2], 10, base = 2)
+```
+
+#### 5 contoh tambahan
+**1.**
+```julia
+digits!([0, 0, 0, 0], 5, base = 2)
+```
+
+**2.**
+```julia
+digits!([9, 9, 9], 123, base = 10)
+```
+
+**3.**
+```julia
+digits!([1, 1], 6, base = 2)
+```
+
+**4.**
+```julia
+digits!([0, 0, 0, 0, 0], 12, base = 10)
+```
+
+**5.**
+```julia
+digits!([7, 7, 7, 7], 9, base = 2)
+```
+
+### 7. `bitstring()`
+Menghasilkan string representasi bit literal dari nilai primitif dalam urutan big-endian.
+
+#### Contoh asli
+```julia
+bitstring(Int32(4))
+bitstring(2.2)
+```
+
+#### 5 contoh tambahan
+**1.**
+```julia
+bitstring(Int32(1))
+```
+
+**2.**
+```julia
+bitstring(Int32(0))
+```
+
+**3.**
+```julia
+bitstring(UInt8(7))
+```
+
+**4.**
+```julia
+bitstring(1.0)
+```
+
+**5.**
+```julia
+bitstring(true)
+```
+
+## Security and Privacy
+Fungsi numerik dan utilitas format angka di `Base` berjalan secara lokal di proses Julia dan tidak mengirimkan data ke jaringan. Untuk kebutuhan acak yang aman secara kriptografis, gunakan pustaka kriptografi/acak yang sesuai alih-alih fungsi acak umum.
+
+## Technical Summary
+Integer ukuran tetap (`Int8`-`Int128`, `UInt8`-`UInt128`) dapat mengalami *overflow* tanpa peringatan, sehingga notasi ilmiah seperti `2e19` lebih disarankan daripada `2.0 * 10^19` untuk menghindari *overflow* integer, atau gunakan `BigInt` dan `BigFloat` untuk presisi arbitrer.
+
+## Specifications
+Mengacu pada dokumentasi standar bahasa Julia (`Base` dan `Core` numeric types, IEEE 754 untuk tipe floating-point biner `Float16`/`Float32`/`Float64`).
+
+## Compatibility
+Didukung pada Julia v1.x (termasuk rilis terbaru seperti v1.13); detail ukuran default `Int` dan `UInt` mengikuti arsitektur mesin (`Sys.WORD_SIZE`, 32-bit atau 64-bit).
+
+## References
+Julia Documentation - Base Numbers: https://docs.julialang.org/en/v1/base/numbers/
