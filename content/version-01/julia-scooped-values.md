@@ -2,10 +2,10 @@
 date: 2026-12-27T01:54:00+07:00
 title: "Julia Scoped Values"
 group: "julia"
-sorts: 1
+sorts: 9
 terms: "programming"
 owner: "Aylaffaiqa"
-description: "Terjemahan dokumentasi Julia Scoped Values beserta contoh penerapan kode dan output-nya."
+description: "translation of the Julia Scoped Values ​​documentation, including code implementation examples and their outputs"
 ---
 
 ## General
