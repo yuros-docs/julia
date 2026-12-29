@@ -1,8 +1,8 @@
 ---
-date: 2026-12-29T09:00:00+07:00
+date: 2026-12-29
 title: "Julia Mathematics"
 group: "Julia"
-sorts: 1
+sorts: 3
 terms: "programing"
 owner: Syifa Nayla Putri
 description: "Dokumentasi operator dan fungsi matematika dasar pada Julia"
