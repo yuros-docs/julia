@@ -4,7 +4,7 @@ title: "Julia Scoped Values"
 group: "julia"
 sorts: 1
 terms: "programming"
-owner: Aylaffaiqa
+owner: "Aylaffaiqa"
 description: "Terjemahan dokumentasi Julia Scoped Values beserta contoh penerapan kode dan output-nya."
 ---
 
