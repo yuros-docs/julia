@@ -1,10 +1,10 @@
 ---
-date: 2026-12-24 09:00:00+07:00
+date: 2026-12-24T09:00:00+07:00
 title: "Julia Documentation"
 group: "Julia"
 sorts: 31
-terms: "Programing"
-owner: "Labib Agus Priambodo"
+terms: "programing"
+owner: "Labib-Agus-Priambodo"
 description: "Guide to writing and accessing Julia's built-in docstrings using Markdown and the @doc macro."
 ---
 
