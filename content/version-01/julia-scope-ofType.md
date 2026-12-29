@@ -1,10 +1,10 @@
 ---
-date: 2026-12-29
+date: 2026-12-29T19:53:00+07:00
 title: "Julia Scope of Variables"
 group: "Julia"
 sorts: 24
 terms: "programing"
-owner: Annisa Salsabila
+owner: "Annisa Salsabila"
 description: "Global and local scopes (hard scope and soft scope), let blocks, loops, constants, and typed globals"
 ---
 
