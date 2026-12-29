@@ -3,8 +3,8 @@ date: 2026-12-24T09:00:00+07:00
 title: "Modules"
 group: "Julia"
 sorts: 16
-terms: "Manual"
-owner: Divania Choirunnisa
+terms: "programing"
+owner: "Divania-Choirunnisa"
 description: "a brief overview of modules in Julia, including their structure, namespace management, code organization, and module initialization."
 ---
 
