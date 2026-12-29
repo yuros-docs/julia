@@ -1,11 +1,11 @@
 ---
 date: 2026-12-24T09:00:00+07:00
-title: "Julia Documentation"
-group: "Julia"
+title: "julia-manual-documentation"
+group: "julia"
 sorts: 31
 terms: "programing"
-owner: "Labib-Agus-Priambodo"
-description: "Guide to writing and accessing Julia's built-in docstrings using Markdown and the @doc macro."
+owner: "labib-agus-priambodo"
+description: "guide to writing and accessing Julia's built-in docstrings using Markdown and the @doc macro."
 ---
 
 ## General
