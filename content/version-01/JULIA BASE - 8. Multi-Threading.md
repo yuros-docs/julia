@@ -109,8 +109,13 @@ Akses bersama tanpa pengaman menimbulkan *data race*, sehingga hasil bisa salah.
 
 ## Compability
 
-- **Julia 1.7 ke atas**: diperlukan untuk semua contoh di atas
-- **Julia sebelum 1.7**: `@atomic` belum tersedia
+| Fitur | Versi Julia minimum | Dipakai di contoh |
+|---|---|---|
+| `Threads.@spawn` | 1.3 | Code snippet 2 |
+| `@atomic` | 1.7 | Code snippet 4 |
+| Penjadwal `:greedy` | 1.11 | Tidak dipakai |
+| `SpinLock` dan `PaddedSpinLock` | 1.13 | Tidak dipakai |
+
 
 ## Reference
 
