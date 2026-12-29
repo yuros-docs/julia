@@ -4,7 +4,7 @@ title: Tanda Baca dan Simbol Sintaks pada Julia (Julia Base Punctuation)
 group: Julia
 sorts: 13
 terms: programming, julia, punctuation, symbols, operators, syntax, macros, broadcasting
-owner: Tim Dokumentasi
+owner: Muhammad Syafiq Misy'al
 description: A comprehensive reference guide to the meanings of punctuation marks, syntax symbols, and built-in operators in the Julia Base programming language.
 ---
 
