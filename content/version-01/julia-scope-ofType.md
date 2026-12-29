@@ -117,6 +117,11 @@ skor = 25.0 # dikonversi otomatis menjadi Int64 (25)
 println("Versi: ", VERSI, ", Skor: ", skor)
 ```
 
+## Security and Privacy
+Pengaturan scope variabel membantu mengurangi konflik penamaan dan membatasi akses variabel berdasarkan ruang lingkupnya. Penggunaan local scope juga membantu menjaga agar variabel dalam suatu fungsi tidak secara langsung memengaruhi variabel global dengan nama yang sama.
+
+Materi ini tidak membahas secara khusus mengenai risiko keamanan dan perlindungan privasi dalam penggunaan scope variabel Julia.
+
 ## Technical Summary
 
 1. Global Scope: Setiap `module` membentuk *global scope* tersendiri yang terpisah dari modul lain. REPL (prompt interaktif) berjalan di dalam global scope milik modul `Main`.
@@ -131,6 +136,29 @@ println("Versi: ", VERSI, ", Skor: ", skor)
 5. Constants dan Typed Globals:
    * `const` hanya digunakan di *global scope* dan memengaruhi binding variabel (objek mutable seperti array tetap dapat diubah isinya). Sejak **Julia 1.12**, redefinisi konstanta dengan kata kunci `const` diperbolehkan (meski dapat memicu kompilasi ulang); sebelum Julia 1.12 hal ini sangat tidak disarankan.
    * Typed globals (ditambahkan di **Julia 1.8**) memungkinkan tipe variabel global dikunci selamanya menggunakan `global x::T` atau `x::T = nilai`. Setelah ditetapkan atau diberi nilai, tipe binding tersebut tidak dapat diubah lagi.
+
+## Specifications
+
+| Komponen | Keterangan |
+|---|---|
+| Bahasa Pemrograman | Julia |
+| Konsep Utama | Variable Scope |
+| Jenis Scope | Global Scope dan Local Scope |
+| Jenis Local Scope | Hard Scope dan Soft Scope |
+| Konstruksi Scope | `module`, `struct`, `macro`, `for`, `while`, `try`, `function`, `do`, `let`, comprehensions, generators |
+| Kata Kunci | `local`, `global`, `outer`, `const` |
+| Typed Globals | `global x::T` |
+| Fitur Typed Globals | Diperkenalkan pada Julia 1.8 |
+| Perubahan Constants | Julia 1.12 |
+
+## Compability
+| Versi Julia | Kompatibilitas / Perubahan |
+|---|---|
+| Julia ≤ 0.6 | Semua konteks mengikuti perilaku REPL dalam penerapan soft scope. |
+| Julia 1.0 | Aturan soft scope berubah dan membutuhkan anotasi `global` dalam situasi yang ambigu. |
+| Julia 1.5 | Kode interaktif di REPL dapat memperbarui variabel global tanpa anotasi `global`, sedangkan kode dalam file memberikan peringatan ambiguitas. |
+| Julia 1.8 | Mendukung fitur Typed Globals menggunakan `global x::T` atau `x::T = nilai`. |
+| Julia 1.12 | Mengizinkan redefinisi konstanta menggunakan kata kunci `const`, meskipun dapat menyebabkan kompilasi ulang. |
 
 ## Reference
 
