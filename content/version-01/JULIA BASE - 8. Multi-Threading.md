@@ -4,7 +4,7 @@ title: "Julia Multi-Threading"
 group: "Julia"
 sorts: 1
 terms: "programming"
-owner: "Firsya Faridah"
+owner: "Firsya Faridah" 
 description: "An overview of multi-threading tools in Julia, including tasks, atomics, and locks."
 ---
 
