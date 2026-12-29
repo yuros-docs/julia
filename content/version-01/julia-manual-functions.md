@@ -4,7 +4,7 @@ title: "Julia Functions"
 group: "Julia"
 sorts: 22
 terms: "programming"
-owner: Pasha Haikal Rabbaani
+owner: "Pasha Haikal Rabbaani"
 description: "Explanation of functions in Julia: definition, arguments, return values, anonymous functions, destructuring, varargs, composition, and dot syntax."
 ---
 
