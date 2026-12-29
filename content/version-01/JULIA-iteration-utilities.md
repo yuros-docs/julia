@@ -151,7 +151,7 @@ Iterators.peel(iter)
 ```
 Mengambil elemen pertama dan menghasilkan iterator berisi elemen sisanya.
 ## Example
-### 1. Stateful
+### Code snippet 1 - Stateful
 Contoh berikut membuat iterator yang dapat melanjutkan proses dari posisi terakhir.
 ```
 julia
@@ -165,7 +165,7 @@ Output:
 'a'
 ['b', 'c', 'd']
 ```
-### 2. zip
+### Code snippet 2 - zip
 Contoh berikut menggabungkan dua iterator menjadi pasangan nilai.
 ```
 julia
@@ -179,7 +179,7 @@ Output:
 ```
 (1, "e")
 ```
-### 3. enumerate
+### Code snippet 3 - enumerate
 Contoh berikut menampilkan nomor urut dan nilai setiap elemen.
 ```
 julia
@@ -195,7 +195,7 @@ Output:
 2 b
 3 c
 ```
-### 4. take
+### Code snippet 4 - take
 Contoh berikut mengambil tiga elemen pertama dari iterator.
 ```
 julia
@@ -207,7 +207,7 @@ Output:
 ```
 [1, 3, 5]
 ```
-### 5. filter
+### Code snippet 5 - filter
 Contoh berikut mengambil angka ganjil dari kumpulan data.
 ```
 julia
@@ -221,8 +221,27 @@ Output:
 3
 5
 ```
+## Security and Privacy
+Iteration Utilities tidak secara khusus membahas fitur keamanan dan privasi. Fungsi-fungsi di dalamnya digunakan untuk memproses dan mengakses elemen data. Oleh karena itu, keamanan data tetap bergantung pada sumber data dan cara program mengelolanya.
 ## Technical Summary
 Julia menyediakan berbagai fungsi iterator untuk mengolah kumpulan data. Setiap fungsi memiliki kegunaan berbeda, seperti menggabungkan, mengambil, menyaring, membagi, dan membalik urutan elemen.
+## Spesifications
+Spesifikasi teknologi yang digunakan meliputi:
+
+- Programming Language: Julia.
+- Module: Base.Iterators.
+- Data Processing: Mengolah elemen melalui proses iterasi.
+- Iteration Operations: Menggabungkan, mengambil, menyaring, membagi, dan mengurutkan elemen.
+- Function Support: Mendukung penggunaan fungsi seperti `map`, `filter`, `take`, dan `accumulate`.
+## Compability
+| Component | Compatibility |
+|---|---|
+| Julia Base | Iteration Utilities merupakan bagian dari pustaka standar Julia. |
+| Iterators | Dapat digunakan untuk mengolah berbagai objek yang mendukung protokol iterasi Julia. |
+| Collections | Mendukung penggunaan koleksi data seperti array, tuple, dan range. |
+| Functions | Mendukung penggunaan fungsi pemrosesan seperti `map` dan `filter`. |
+| Julia REPL | Dapat dijalankan melalui Julia REPL. |
+| Julia Scripts | Dapat digunakan dalam file program berekstensi `.jl`. |
 ## Reference
 Julia. (n.d.). _Iteration utilities_. [Julia Documentation.](https://docs.julialang.org/en/v1/base/iterators/
 )
