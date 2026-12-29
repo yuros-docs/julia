@@ -1,10 +1,12 @@
 ---
-date: 2026-12-29T21:30:00+07:00
+date: 2026-12-29T10:30:00+07:00
 title: Julia Base - I/O and Network
 group: julia
 sorts: 12
-terms: programing
-owner: Ammadhita Aurelia Putri
+terms:
+  - programing
+owner:
+  - Ammadhita Aurelia Putri
 description: An explanation of input and output operations, file management, multimedia display, as well as basic communication functions and network data processing in Julia.
 ---
 
@@ -205,7 +207,7 @@ Dalam mengelola operasi I/O, file dan aliran data perlu digunakan sesuai kebutuh
 
 I/O and Network merupakan bagian dari Julia Base yang menyediakan berbagai fungsi untuk menangani masukan dan keluaran data. Materinya mencakup General I/O untuk pengelolaan file dan aliran data, Text I/O untuk membaca serta menampilkan teks, Multimedia I/O untuk menghasilkan tampilan dalam berbagai format, dan Network I/O untuk menangani jumlah byte serta pengaturan urutan byte. Beberapa fungsi penting yang tersedia adalah `open()`, `read()`, `write()`, `close()`, `readline()`, `readlines()`, `display()`, dan `bytesavailable()`.
 
-## Spesifications
+## Specifications
 
 | Keterangan | Penjelasan |
 |---|---|
@@ -219,9 +221,15 @@ I/O and Network merupakan bagian dari Julia Base yang menyediakan berbagai fungs
 | Network I/O | Pengelolaan byte dan urutan byte |
 | Fungsi utama | `open()`, `read()`, `write()`, `close()`, `display()` |
 
-## Compability
+## Compatibility
 
-Dokumentasi I/O and Network merupakan bagian dari Julia Base. Fitur dasarnya tersedia dalam lingkungan Julia, sedangkan kemampuan tampilan multimedia yang lebih lengkap bergantung pada modul tambahan atau lingkungan yang mendukungnya. Beberapa fungsi dalam dokumentasi juga memiliki keterangan versi, seperti dukungan `copyline()` dan `copyuntil()` yang diperkenalkan pada Julia 1.11.
+| Keterangan | Penjelasan |
+|---|---|
+| Modul | Julia Base |
+| Lingkungan | Lingkungan pemrograman Julia |
+| Fitur dasar | Tersedia dalam Julia Base untuk operasi input dan output. |
+| Multimedia I/O | Kemampuan tampilan lebih lengkap bergantung pada modul tambahan atau lingkungan yang mendukungnya. |
+| Dukungan versi | Beberapa fungsi dalam dokumentasi memiliki keterangan versi, seperti `copyline()` dan `copyuntil()` yang diperkenalkan pada Julia 1.11. |
 
 ## Reference
 
