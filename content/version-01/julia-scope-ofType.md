@@ -57,7 +57,7 @@ Berikut adalah daftar konstruksi blok *scope* beserta kata kunci dan perilaku ut
 
 Berikut adalah beberapa contoh kode Julia sederhana yang berbeda dari dokumentasi asli, tetapi memuat konsep utama pada materi ini.
 
-### Contoh 1
+### Code Snippet 1
 
 ```julia
 let hitung = 0
@@ -68,7 +68,7 @@ let hitung = 0
 end
 ```
 
-### Contoh 2
+### Code Snippet 2
 ```julia
 pesan = "Halo Global"
 
@@ -81,7 +81,7 @@ sapa()         # Output: Halo Lokal
 println(pesan) # Output: Halo Global
 ```
 
-### Contoh 3
+### Code Snippet 3
 ```julia
 function hitung_akhir()
     idx = 0
@@ -94,7 +94,7 @@ end
 println(hitung_akhir()) # Output: 4
 ```
 
-### Contoh 4
+### Code Snippet 4
 ```julia
 aksi = Vector{Any}(undef, 2)
 n = 1
@@ -109,7 +109,7 @@ println(aksi[1]()) # Output: 10
 println(aksi[2]()) # Output: 20
 ```
 
-### Contoh 5
+### Code Snippet 5
 ```julia
 const VERSI = "1.0"
 global skor::Int = 10
