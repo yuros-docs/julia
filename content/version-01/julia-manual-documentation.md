@@ -250,7 +250,7 @@ Dokumentasi ContohModul:
 - **Format Markdown**: Didukung oleh pustaka standar `Markdown`. Identifier kode memakai *backtick* tunggal, persamaan LaTeX memakai *backtick* ganda dengan karakter Unicode.
 - **Dokumentasi Dinamis**: `Docs.getdoc(instance)` memungkinkan pengembalian teks dokumentasi yang bergantung pada nilai *field* *instance*.
 
-## Spexifications
+## Specifications
 - **Bahasa dan Ekosistem**: Julia (The Julia Language).
 - **Pustaka Standar Terkait**:
   - `Markdown`: Menyediakan dukungan sintaks Markdown untuk *docstring*.
