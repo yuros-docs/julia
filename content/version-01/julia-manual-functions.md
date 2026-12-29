@@ -1032,6 +1032,9 @@ println("Komposisi (sqrt ∘ +)(9, 16): ", (sqrt ∘ +)(9, 16))
 Hasil @.: [3.0, 5.0, 7.0]
 Komposisi (sqrt ∘ +)(9, 16): 5.0
 ```
+## Security and Privacy
+
+Tidak ditemukan pada page Julia Manual Functions
 
 ## Technical Summary
 
@@ -1040,11 +1043,11 @@ Komposisi (sqrt ∘ +)(9, 16): 5.0
 - Deklarasi tipe argumen biasanya tidak memengaruhi performa. Kegunaan utamanya untuk *dispatch*, kebenaran hasil, dan kejelasan.
 - Pemanggilan bertitik yang bersarang, seperti `sin.(cos.(X))`, digabungkan menjadi satu *loop broadcast*.
 
-## Specifications
+## Spesifications
 
---
+Tidak ditemukan pada page Julia Manual Functions
 
-## Compatibility
+## Compability
 
 | Fitur | Versi Julia minimum |
 | :--- | :--- |
