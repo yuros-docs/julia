@@ -174,7 +174,7 @@ Peran pengguna: Admin
 * **Perbedaan `==` vs `===`**: Operator `==` menguji kesetaraan nilai secara matematis/logis (misalnya `1 == 1.0` bernilai `true`), sedangkan `===` (*egal*) menguji apakah dua nilai tidak dapat dibedakan sama sekali baik nilai maupun tipenya di memori (`1 === 1.0` bernilai `false`).
 * **Dot Fusion (Fusi Perulangan Otomatis)**: Ketika beberapa operator bertitik digabungkan dalam satu baris (misalnya `sin.(x) .+ cos.(x)`), kompiler Julia menggabungkannya menjadi satu *loop* tunggal tanpa mengalokasikan array sementara di memori.
 
-## Specifications
+## Spesifications
 
 | Kategori Tanda Baca | Simbol Utama | Fungsi / Metode Dasar Terkait |
 | :--- | :--- | :--- |
@@ -184,7 +184,7 @@ Peran pengguna: Admin
 | **Tipe & Anotasi** | `::`, `<:`, `>:`, `T{ }`, `where` | `typeassert`, *Multiple dispatch type signatures* |
 | **Fungsional & Aliran** | `->`, `=>`, `|>`, `∘`, `...`, `.` | `Pair`, `broadcast`, `∘` (`\circ`) |
 
-## Compatibility
+## Compability
 
 Tabel berikut merangkum kompatibilitas seluruh tanda baca sintaksis dalam **Julia Base** di berbagai versi Julia:
 
