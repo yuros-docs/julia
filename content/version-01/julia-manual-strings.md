@@ -19,7 +19,7 @@ Beberapa hal penting tentang string di Julia:
 - **Salinan vs. tampilan (*view*):** *range indexing* (`str[4:9]`) menyalin potongan string menjadi string baru. Untuk hemat memori tanpa menyalin, gunakan `SubString` atau makro `@views`.
 - **Unicode dan UTF-8:** UTF-8 adalah pengodean dengan lebar byte bervariasi (karakter ASCII memakai 1 byte, karakter non-ASCII bisa sampai 4 byte). Karena indeks di Julia merujuk pada **unit kode (byte)** bukan jumlah karakter, tidak semua indeks valid untuk karakter Unicode. Mengakses tengah-tengah karakter multibyte akan memicu `StringIndexError`, sehingga `lastindex(str)` tidak selalu sama dengan `length(str)`.
 
-## Attributes
+## Attribute
 | Konsep / Fungsi | Penjelasan |
 |---|---|
 | `String` | Tipe string bawaan berformat UTF-8 |
@@ -70,17 +70,17 @@ s[1] # '∀'
 s[4] # ' '
 ```
 
-## Security dan Privacy
+## Security and Privacy
 Karena Julia memisahkan pengodean byte UTF-8 dan gagal secara eksplisit (`StringIndexError`) saat menemui indeks yang tidak valid, hal ini membantu mencegah hasil teks rusak (*silent corruption*) saat memproses input Unicode. Untuk validasi *code point* dari input angka eksternal, gunakan `isvalid()`.
 
 ## Technical Summary
 String di Julia bersifat *immutable*, berbasis UTF-8, memiliki tipe `Char` terpisah, menggunakan indeks berbasis 1 pada level byte (*code unit*), dan mendukung *view* efisien melalui `SubString`.
 
-## Specification
+## Spesifications
 Mengikuti standar Unicode (rentang *code point* valid saat ini: `U+0000`–`U+D7FF` dan `U+E000`–`U+10FFFF`) dengan pengodean UTF-8.
 
-## Compatibility
+## Compability
 Dokumentasi resmi Julia v1.x (tersedia di berbagai platform seperti Linux, macOS, Windows, dan FreeBSD). Mendukung escape sequence gaya C (`\n`, `\t`, `\0`) serta escape Unicode (`\u`, `\U`).
 
-## Referensi
+## Reference
 Julia Documentation, *Strings*: https://docs.julialang.org/en/v1/manual/strings/
