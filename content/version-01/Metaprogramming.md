@@ -4,7 +4,8 @@ title: "Metaprogramming"
 group: "JULIA"
 sorts: 32
 terms: "programming"
-owner: "Bella Safana Azzahra"
+owner: 
+- "Bella Safana Azzahra"
 description: "This documentation explains metaprogramming in Julia, including symbols, expressions, evaluation, macros, and generated functions."
 ---
 
