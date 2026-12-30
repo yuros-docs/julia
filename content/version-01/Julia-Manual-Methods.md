@@ -90,7 +90,7 @@ Runtime Julia menjalankan method dispatch di mesin tempat program berjalan. Anot
 - Konversi: Saat melakukan dispatch, Julia tidak mengonversi argumen. Jika Anda memerlukan tipe lain, konversikan sendiri, misalnya dengan Float64(x).
 - Spesifisitas: Untuk argumen Float64, Julia mendahulukan metode ::Float64 daripada ::Number, dan ::Number daripada ::Any.
 
-## Specification
+## Specifications
 - Bahasa Pemrograman: Julia
 - Fitur Utama: Multiple Dispatch, Type-Assertion (::), Generic Functions
 
