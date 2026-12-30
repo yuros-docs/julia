@@ -1,10 +1,10 @@
 ---
-date: 2026-12-24T09:00:00+07:00
+date: 2026-12-30T09:00:00+07:00
 title: "Metaprogramming"
 group: "JULIA"
 sorts: 32
 terms: "programming"
-owner: Bella Safana Azzahra
+owner: "Bella Safana Azzahra"
 description: "This documentation explains metaprogramming in Julia, including symbols, expressions, evaluation, macros, and generated functions."
 ---
 
@@ -204,7 +204,7 @@ Secara umum, proses metaprogramming dapat berlangsung melalui beberapa tahap:
 
 Macro bekerja ketika kode diproses sebelum dijalankan, sedangkan generated function menghasilkan ekspresi berdasarkan tipe argumen ketika metode fungsi tersebut akan dikompilasi. Keduanya memiliki cara kerja dan aturan yang berbeda.
 
-## Specifications
+## Spesifications
 
 Beberapa spesifikasi teknis yang berkaitan dengan metaprogramming dalam Julia adalah:
 
@@ -236,3 +236,9 @@ Metaprogramming merupakan fitur bawaan bahasa Julia sehingga dapat digunakan dal
 ## Reference
 
 JuliaLang. (n.d.). *Metaprogramming*. The Julia Language Documentation. https://docs.julialang.org/en/v1/manual/metaprogramming/
+
+JuliaLang. (n.d.). *Expressions*. The Julia Language Documentation. https://docs.julialang.org/en/v1/manual/metaprogramming/#Expressions-and-evaluation
+
+JuliaLang. (n.d.). *Macros*. The Julia Language Documentation. https://docs.julialang.org/en/v1/manual/metaprogramming/#Macros
+
+JuliaLang. (n.d.). *Generated functions*. The Julia Language Documentation. https://docs.julialang.org/en/v1/manual/metaprogramming/#Generated-functions
