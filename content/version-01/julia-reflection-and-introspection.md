@@ -1,10 +1,10 @@
 ---
 date: 2026-12-30T20:42:00+07:00
 title: "reflection and introspection"
-group: "Julia"
+group: "julia"
 sorts: 233
 terms: "programing"
-owner: Muhammad Hafidz Rahman Hakim
+owner: muhammad hafidz rahman hakim 
 description: "penjelasan mengenai reflection dan introspection dalam bahasa pemrograman julia, termasuk pemeriksaan modul, tipe data, field, metode fungsi, serta representasi kode."
 ---
 
