@@ -100,12 +100,12 @@ Arrays tidak berkaitan dengan pengelolaan keamanan dan privasi
 Arrays dalam Julia memiliki berbagai fungsi yang memudahkan pengolahan data, seperti mengatur ukuran, mengakses elemen, menggabungkan beberapa array, dan melakukan operasi pada banyak elemen sekaligus. Selain itu, Julia menyediakan berbagai jenis array yang dapat digunakan sesuai dengan kebutuhan pengolahan data.
 
 ## Spesifications
-
 Tidak terdapat spesifikasi teknis khusus yang dibahas secara terpisah dalam halaman dokumentasi ini.
 
-## Compability
-
-Tidak terdapat kompatibilitas dengan teknologi atau platform lain
+## Compatibility
+| Teknologi | Kompatibilitas |
+| --- | --- |
+| - | Tidak dibahas dalam materi |
 
 ## Reference
 Julia. (n.d.). Arrays. Retrieved 29 December 2026, from https://docs.julialang.org/en/v1/base/arrays/
