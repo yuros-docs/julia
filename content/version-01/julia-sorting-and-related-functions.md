@@ -1,5 +1,5 @@
 ---
-date: 2026-12-29T20:29:00+07:00
+date: 2026-12-30T17:51:00+07:00
 title: "Pengurutan dan Fungsi Terkait di Julia (Sorting and Related Functions)"
 group: "Julia"
 sorts: 14
@@ -302,7 +302,7 @@ Output:
 
 Aturan pengurutan ini memberikan fleksibilitas ketika pengurutan standar tidak sesuai dengan kebutuhan program.
 
-## Attributes
+## Attribute
 
 Bagian ini merangkum fungsi dan argumen penting yang berkaitan dengan pengurutan di Julia.
 
@@ -514,7 +514,7 @@ Hal penting yang perlu diingat:
 - Gunakan fungsi pencarian biner pada koleksi yang sudah terurut.
 - Gunakan pengurutan parsial jika hanya membutuhkan beberapa posisi hasil pengurutan.
 
-## Specifications
+## Spesifications
 
 - **Bahasa pemrograman:** Julia.
 - **Dokumentasi acuan:** Julia v1 Documentation.
@@ -526,7 +526,7 @@ Hal penting yang perlu diingat:
 - **Pengurutan stabil:** Algoritma default menjamin kestabilan sejak Julia 1.9.
 - **Fitur tambahan:** Dukungan terhadap `NTuple` dan beberapa iterator tertentu berkembang pada versi Julia yang lebih baru, termasuk Julia 1.12 dan 1.13.
 
-## Compatibility
+## Compability
 
 | Fitur | Keterangan |
 |---|---|
