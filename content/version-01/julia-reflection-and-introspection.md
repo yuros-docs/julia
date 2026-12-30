@@ -1,163 +1,210 @@
 ---
-date: 2026-12-29T10:45:00+07:00
-title: "Julia Reflection and Introspection"
-group: "julia"
-sorts: 16
+date: 2026-12-30T20:42:00+07:00
+title: "reflection and introspection"
+group: "Julia"
+sorts: 233
 terms: "programing"
 owner: Muhammad Hafidz Rahman Hakim
-description: "Penjelasan tentang reflection dan introspection di Julia untuk memeriksa informasi modul, tipe data, field, subtype, metode fungsi, serta representasi kode saat program berjalan."
+description: "penjelasan mengenai reflection dan introspection dalam bahasa pemrograman julia, termasuk pemeriksaan modul, tipe data, field, metode fungsi, serta representasi kode."
 ---
 
-## General
+## general
 
-**Reflection and introspection** merupakan kemampuan Julia untuk memeriksa informasi mengenai program ketika program sedang berjalan (*runtime*). Melalui fitur ini, programmer dapat mengetahui struktur modul, nama field pada suatu tipe data, hubungan antar-subtipe, metode yang dimiliki fungsi, serta bentuk internal dari ekspresi atau kode.
+**reflection and introspection** merupakan kemampuan sebuah program untuk memeriksa informasi mengenai dirinya sendiri ketika program sedang berjalan (*runtime*). Dalam bahasa pemrograman julia, kemampuan ini dapat digunakan untuk mengetahui nama yang tersedia di dalam modul, memeriksa struktur tipe data, melihat hubungan antar tipe, menemukan metode suatu fungsi, serta memahami bagaimana kode diterjemahkan dan dijalankan.
 
-Kemampuan ini berguna untuk memahami cara kerja program, membuat alat bantu pengembangan, melakukan debugging, dan mempelajari bagaimana Julia memproses kode. Julia menyediakan sejumlah fungsi untuk melakukan pemeriksaan tersebut, misalnya `names()`, `fieldnames()`, `subtypes()`, dan `methods()`.
+**introspection** berfokus pada proses memperoleh informasi tentang elemen program, misalnya tipe data, properti, field, dan metode yang tersedia. Sementara itu, **reflection** merupakan konsep yang lebih luas, yaitu kemampuan program untuk memeriksa dan dalam konteks tertentu berinteraksi dengan struktur atau representasi dirinya sendiri.
 
-Introspection berfokus pada pengamatan informasi yang tersedia saat runtime. Reflection memiliki cakupan lebih luas, termasuk kemampuan menggunakan informasi program tersebut dalam operasi yang dilakukan oleh program. Pada materi Julia ini, keduanya dibahas melalui fasilitas pemeriksaan runtime dan representasi kode.
+Fitur ini bermanfaat ketika melakukan proses debugging, membangun alat bantu pengembangan, mempelajari perilaku program, serta memahami cara kerja internal kode. Julia menyediakan beberapa fungsi untuk melakukan pemeriksaan tersebut melalui modul `Base` dan `InteractiveUtils`.
 
-## Attribute
+## attribute
 
-| Fitur/Fungsi | Kegunaan |
-|---|---|
-| `names(module)` | Menampilkan nama-nama publik yang tersedia pada sebuah modul. |
-| `names(module, all=true)` | Menampilkan seluruh binding dalam modul, termasuk yang tidak berstatus publik. |
-| `fieldnames(Type)` | Mengambil nama field yang dimiliki suatu tipe data. |
-| `Type.types` | Melihat informasi tipe dari field pada sebuah tipe data. |
-| `typeof(value)` | Mengetahui tipe dari suatu nilai atau objek. |
-| `subtypes(Type)` | Menampilkan subtipe langsung dari suatu tipe abstrak atau tipe data. Fungsi ini tersedia melalui `InteractiveUtils`. |
-| `isbitstype(Type)` | Memeriksa apakah nilai dari tipe tersebut disimpan dalam bentuk bit yang sesuai dengan ketentuan penyimpanan tertentu. |
-| `fieldoffset(Type, index)` | Mengetahui posisi offset suatu field dalam representasi data. |
-| `methods(function)` | Menampilkan metode-metode yang dimiliki fungsi generik. |
-| `methodswith(Type)` | Mencari metode yang menerima tipe tertentu. |
-| `macroexpand(module, expression)` | Memperlihatkan hasil ekspansi sebuah macro. |
-| `dump(value)` | Menampilkan struktur objek secara lebih rinci dan bertingkat. |
-| `Meta.lower(module, expression)` | Menampilkan bentuk kode setelah tahap lowering, yaitu bentuk yang lebih mendasar sebelum diproses lebih lanjut. |
-| `code_lowered()` dan `code_typed()` | Memeriksa bentuk kode hasil lowering dan bentuk kode yang telah dianalisis tipe-nya. |
-| `code_llvm()` dan `code_native()` | Memeriksa representasi kode pada tingkat LLVM atau instruksi mesin. |
+bagian ini menjelaskan fungsi dan fasilitas penting yang digunakan untuk melakukan reflection dan introspection di julia.
 
-## Example
+### 1. pemeriksaan nama modul dengan `names()`
 
-Contoh berikut menggunakan kasus sederhana yang berbeda-beda untuk memperlihatkan cara memanfaatkan fitur introspection Julia.
+fungsi `names()` digunakan untuk memperoleh daftar nama yang tersedia di dalam suatu modul. Hasilnya berupa kumpulan simbol (`Symbol`) yang mewakili nama-nama tersebut.
 
-### code snipet 1
+- `names(modul)` menampilkan nama publik yang tersedia pada modul.
+- `names(modul, all=true)` menampilkan seluruh binding yang ada, termasuk nama yang bukan publik.
 
-**Melihat nama field pada data produk**
+Fitur ini berguna untuk mengetahui fungsi, tipe, dan objek apa saja yang disediakan oleh suatu modul.
+
+### 2. pemeriksaan field dengan `fieldnames()`
+
+fungsi `fieldnames()` digunakan untuk mengetahui nama-nama field yang dimiliki suatu tipe data. Hasilnya berupa tuple berisi simbol nama field.
+
+Fungsi ini membantu pengembang memahami susunan sebuah struktur tanpa harus memeriksa setiap bagian definisinya secara manual.
+
+### 3. pemeriksaan tipe dengan `typeof()`
+
+fungsi `typeof()` digunakan untuk mengetahui tipe dari suatu nilai atau objek. Informasi ini dapat membantu memastikan jenis data yang sedang diproses oleh program.
+
+contohnya, nilai `25` memiliki tipe `Int64` pada sistem yang menggunakan tipe integer tersebut.
+
+### 4. pemeriksaan hubungan tipe dengan `subtypes()`
+
+fungsi `subtypes()` digunakan untuk menampilkan subtipe langsung dari suatu tipe abstrak atau tipe data tertentu. Fungsi ini tersedia melalui modul `InteractiveUtils`.
+
+hasilnya dapat membantu memahami hubungan pewarisan tipe dalam struktur tipe julia. Untuk melihat tingkatan subtipe yang lebih dalam, pemeriksaan dapat dilakukan secara berulang.
+
+### 5. pemeriksaan metode fungsi dengan `methods()`
+
+fungsi `methods()` digunakan untuk menampilkan metode-metode yang dimiliki oleh suatu fungsi generik. Dalam julia, satu fungsi dapat memiliki beberapa metode yang menerima tipe argumen berbeda.
+
+selain itu, `methodswith()` dapat digunakan untuk mencari metode yang menerima tipe tertentu sebagai argumen.
+
+### 6. pemeriksaan representasi kode
+
+julia menyediakan sejumlah fasilitas untuk melihat bagaimana kode diproses oleh sistem.
+
+- `macroexpand()` memperlihatkan hasil pengembangan atau perluasan sebuah macro.
+- `dump()` menampilkan informasi struktur objek secara lebih terperinci.
+- `Meta.lower()` memperlihatkan bentuk kode setelah proses lowering.
+- `code_lowered()` menampilkan representasi kode yang telah diturunkan untuk metode tertentu.
+- `code_typed()` menampilkan representasi kode beserta informasi tipe hasil inferensi.
+- `code_warntype()` membantu mengidentifikasi bagian kode yang memiliki informasi tipe kurang pasti.
+- `code_llvm()` menampilkan representasi perantara dalam bentuk LLVM.
+- `code_native()` menampilkan instruksi kode mesin yang dihasilkan.
+
+fasilitas tersebut sangat berguna untuk memahami proses kerja internal julia dan membantu analisis performa program.
+
+## example
+
+contoh berikut menggunakan skenario sederhana yang berbeda dari contoh pada dokumentasi. setiap potongan kode dapat dijalankan secara terpisah di julia.
+
+### code snipet 1 — melihat tipe suatu nilai
 
 ```julia
-struct Produk
-    nama::String
-    harga::Int
-    stok::Int
+nama = "Nadia"
+umur = 20
+aktif = true
+
+println(typeof(nama))
+println(typeof(umur))
+println(typeof(aktif))
+```
+
+**penjelasan:** program menggunakan `typeof()` untuk mengetahui tipe dari tiga variabel. hasilnya menunjukkan tipe data string, integer, dan boolean sesuai nilai yang diberikan.
+
+### code snipet 2 — melihat field dalam struktur
+
+```julia
+struct Buku
+    judul::String
+    halaman::Int
+    tersedia::Bool
 end
 
-println(fieldnames(Produk))
+println(fieldnames(Buku))
 ```
 
-Contoh ini menampilkan nama seluruh field yang didefinisikan pada tipe `Produk`, yaitu `nama`, `harga`, dan `stok`.
+**penjelasan:** struktur `Buku` memiliki tiga field, yaitu `judul`, `halaman`, dan `tersedia`. fungsi `fieldnames()` menampilkan seluruh nama field tersebut.
 
-### code snipet 2
-
-**Memeriksa tipe sebuah nilai**
+### code snipet 3 — memeriksa nama dalam modul
 
 ```julia
-judul = "Belajar Julia"
-jumlah_halaman = 120
+using Statistics
 
-println(typeof(judul))
-println(typeof(jumlah_halaman))
+daftar_nama = names(Statistics)
+
+println(daftar_nama)
 ```
 
-Fungsi `typeof()` digunakan untuk mengetahui tipe data dari nilai yang disimpan dalam variabel. Hasilnya menunjukkan bahwa `judul` bertipe teks, sedangkan `jumlah_halaman` bertipe bilangan bulat.
+**penjelasan:** program memuat modul `Statistics`, kemudian menggunakan `names()` untuk mendapatkan daftar nama publik yang tersedia di dalam modul tersebut.
 
-### code snipet 3
-
-**Menampilkan metode yang tersedia untuk fungsi**
+### code snipet 4 — melihat metode suatu fungsi
 
 ```julia
 function sapa(nama::String)
-    return "Halo, " * nama
+    return "halo, " * nama
+end
+
+function sapa(jumlah::Int)
+    return "jumlah pengguna: " * string(jumlah)
 end
 
 println(methods(sapa))
 ```
 
-Fungsi `methods()` menampilkan metode yang terdaftar untuk fungsi `sapa`. Pemeriksaan ini membantu melihat bentuk pemanggilan fungsi yang tersedia.
+**penjelasan:** fungsi `sapa()` memiliki dua metode dengan tipe argumen berbeda. `methods()` digunakan untuk melihat daftar metode yang terdaftar pada fungsi tersebut. julia memilih metode berdasarkan tipe argumen yang diberikan.
 
-### code snipet 4
-
-**Melihat subtipe dari tipe abstrak**
+### code snipet 5 — memeriksa subtipe
 
 ```julia
 using InteractiveUtils
 
-println(subtypes(Integer))
+abstract type Kendaraan end
+
+struct Mobil <: Kendaraan end
+struct Motor <: Kendaraan end
+
+println(subtypes(Kendaraan))
 ```
 
-Kode ini menampilkan subtipe langsung dari `Integer` yang tersedia pada lingkungan Julia. `subtypes()` berasal dari modul `InteractiveUtils`.
+**penjelasan:** `Kendaraan` merupakan tipe abstrak yang memiliki dua subtipe langsung, yaitu `Mobil` dan `Motor`. fungsi `subtypes()` digunakan untuk melihat daftar subtipe tersebut.
 
-### code snipet 5
+## security and privacy
 
-**Memeriksa struktur sebuah objek**
+reflection dan introspection merupakan fasilitas untuk memeriksa informasi program. Keduanya bukan mekanisme keamanan yang secara otomatis melindungi aplikasi atau data.
 
-```julia
-struct Buku
-    judul::String
-    tahun::Int
-end
+beberapa hal yang perlu diperhatikan:
 
-buku = Buku("Pemrograman Dasar", 2025)
-dump(buku)
-```
+- hindari menampilkan informasi internal yang sensitif ke log atau keluaran yang dapat diakses pengguna.
+- jangan mengekspos struktur internal aplikasi, konfigurasi rahasia, atau informasi kredensial melalui fasilitas debugging.
+- batasi penggunaan evaluasi kode dinamis, seperti `eval()`, terhadap masukan yang tidak tepercaya.
+- gunakan fasilitas pemeriksaan kode sesuai kebutuhan karena informasi representasi internal dapat berubah mengikuti versi julia.
+- ketika membuat alat debugging atau introspection, pastikan hasil pemeriksaan tidak membocorkan data pribadi maupun informasi sistem.
 
-Fungsi `dump()` menampilkan isi dan struktur objek `buku` secara lebih terperinci, termasuk tipe serta nilai field yang dimilikinya.
+## technical summary
 
-## Security and Privacy
-
-Fitur introspection dapat menampilkan informasi internal program, seperti nama variabel atau field, struktur objek, metode, dan detail implementasi. Informasi tersebut bermanfaat untuk debugging, tetapi perlu diperhatikan ketika program menangani data sensitif.
-
-- Hindari menampilkan objek yang berisi kata sandi, token, kunci API, atau informasi pribadi ke log maupun keluaran debugging.
-- Batasi penggunaan fungsi pemeriksaan internal pada lingkungan pengembangan jika hasilnya tidak diperlukan oleh pengguna aplikasi.
-- Jangan menganggap nama field atau struktur internal sebagai mekanisme perlindungan data. Gunakan validasi, kontrol akses, dan pengelolaan rahasia yang sesuai.
-- Berhati-hatilah saat memeriksa atau mengevaluasi ekspresi yang berasal dari sumber tidak tepercaya. Jangan menjalankan kode yang tidak dikenal hanya untuk melakukan inspeksi.
-- Informasi representasi internal dapat berubah antarversi Julia; hindari menjadikannya sebagai dasar keamanan aplikasi.
-
-## Technical Summary
-
-Reflection and introspection di Julia menyediakan sarana untuk memeriksa komponen program ketika runtime berlangsung. Informasi yang dapat diperiksa meliputi:
-
-1. **Modul dan binding:** `names()` digunakan untuk melihat nama yang tersedia di dalam modul.
-2. **Tipe dan field:** `typeof()`, `fieldnames()`, dan properti tipe membantu mengidentifikasi struktur data.
-3. **Hubungan tipe:** `subtypes()` digunakan untuk melihat subtipe langsung.
-4. **Metode fungsi:** `methods()` dan `methodswith()` membantu memeriksa sistem multiple dispatch Julia.
-5. **Struktur kode:** `macroexpand()`, `dump()`, dan `Meta.lower()` membantu memahami ekspansi macro serta perubahan kode ke bentuk yang lebih mendasar.
-6. **Representasi hasil kompilasi:** `code_lowered()`, `code_typed()`, `code_llvm()`, dan `code_native()` dapat digunakan untuk memeriksa tahapan representasi kode.
-
-Sebagian fasilitas, seperti `subtypes()` dan makro pemeriksaan kode, tersedia melalui `InteractiveUtils`. Untuk menggunakannya, modul tersebut perlu dimuat dengan `using InteractiveUtils`.
-
-## Spesifications
-
-| Spesifikasi | Keterangan |
+| aspek | keterangan |
 |---|---|
-| Bahasa pemrograman | Julia |
-| Area fitur | Reflection and introspection |
-| Waktu penggunaan | Saat program berjalan (*runtime*) dan saat memeriksa representasi kode |
-| Tujuan | Memeriksa modul, tipe, field, subtype, metode, serta bentuk kode |
-| Fungsi utama | `names()`, `fieldnames()`, `typeof()`, `subtypes()`, `methods()`, `dump()`, `Meta.lower()` |
-| Modul tambahan | `InteractiveUtils` untuk sejumlah fasilitas inspeksi |
-| Kebutuhan instalasi | Fitur dasar tersedia pada ekosistem Julia; beberapa fungsi memerlukan pemanggilan modul terkait |
+| bahasa pemrograman | julia |
+| konsep utama | reflection dan introspection |
+| waktu pemeriksaan | runtime dan analisis representasi kode |
+| informasi modul | nama dan binding dalam modul |
+| informasi tipe | nama tipe, field, dan hubungan subtipe |
+| informasi fungsi | daftar metode dan metode berdasarkan tipe |
+| pemeriksaan kode | macro expansion, lowering, typed code, llvm, dan native code |
+| modul terkait | `Base` dan `InteractiveUtils` |
+| kegunaan | debugging, analisis kode, pengembangan alat bantu, dan pemahaman struktur program |
 
-## Compability
+## specifications
 
-| Teknologi/Komponen | Kompatibilitas dan hubungan |
-|---|---|
-| Julia REPL | Dapat digunakan langsung untuk menjalankan perintah introspection dan melihat hasilnya secara interaktif. |
-| Berkas Julia (`.jl`) | Perintah introspection dapat ditulis di dalam skrip dan dijalankan menggunakan Julia. |
-| Modul `Base` | Menyediakan banyak fungsi pemeriksaan, seperti `names()`, `fieldnames()`, `typeof()`, dan `methods()`. |
-| Modul `InteractiveUtils` | Menyediakan alat tambahan seperti `subtypes()` dan makro untuk memeriksa kode. |
-| Sistem multiple dispatch | `methods()` dan `methodswith()` membantu memeriksa metode yang digunakan berdasarkan tipe argumen. |
-| LLVM dan kode native | `code_llvm()` dan `code_native()` dapat memperlihatkan representasi kode pada tingkat yang lebih rendah. |
+- `names()` digunakan untuk mendapatkan nama binding dalam sebuah modul.
+- `fieldnames()` menghasilkan tuple yang berisi nama field dari suatu tipe data.
+- `typeof()` mengembalikan tipe dari nilai atau objek.
+- `subtypes()` menampilkan subtipe langsung dari suatu tipe dan tersedia melalui `InteractiveUtils`.
+- `methods()` menampilkan metode yang terdaftar pada fungsi generik.
+- `methodswith()` mencari metode yang menerima tipe tertentu.
+- `macroexpand()` memperlihatkan hasil perluasan macro.
+- `dump()` menampilkan struktur objek secara mendalam.
+- `Meta.lower()` menghasilkan bentuk kode setelah proses lowering.
+- `code_lowered()`, `code_typed()`, `code_warntype()`, `code_llvm()`, dan `code_native()` menyediakan tingkatan representasi kode yang berbeda untuk pemeriksaan lebih lanjut.
 
-## Reference
+## compability
 
-- https://docs.julialang.org/en/v1/base/reflection/
+fasilitas reflection dan introspection merupakan bagian dari ekosistem julia. beberapa fungsi tersedia langsung melalui `Base`, sedangkan fasilitas analisis yang lebih khusus perlu diakses melalui `InteractiveUtils`.
+
+| fungsi atau fasilitas | modul | kegunaan |
+|---|---|---|
+| `names()` | `Base` | melihat nama binding dalam modul |
+| `fieldnames()` | `Base` | melihat nama field suatu tipe |
+| `typeof()` | `Base` | mengetahui tipe suatu nilai |
+| `subtypes()` | `InteractiveUtils` | melihat subtipe langsung |
+| `methods()` | `Base` | melihat metode suatu fungsi |
+| `methodswith()` | `InteractiveUtils` | mencari metode berdasarkan tipe argumen |
+| `macroexpand()` | `Base` | memeriksa hasil perluasan macro |
+| `dump()` | `Base` | melihat detail struktur objek |
+| `Meta.lower()` | `Base.Meta` | melihat bentuk kode setelah lowering |
+| `code_lowered()` | `InteractiveUtils` | memeriksa representasi kode hasil lowering |
+| `code_typed()` | `InteractiveUtils` | melihat kode beserta informasi tipe |
+| `code_warntype()` | `InteractiveUtils` | membantu menganalisis ketidakpastian tipe |
+| `code_llvm()` | `InteractiveUtils` | melihat representasi perantara LLVM |
+| `code_native()` | `InteractiveUtils` | melihat instruksi kode mesin |
+
+fasilitas pada tabel dapat digunakan melalui lingkungan julia yang sesuai. untuk fungsi dalam `InteractiveUtils`, gunakan perintah `using InteractiveUtils` sebelum memanggilnya. ketersediaan detail keluaran dapat bergantung pada versi julia dan lingkungan eksekusi.
+
+## reference
+
+Julia Contributors. (n.d.). *Reflection and introspection*. The Julia Language Documentation. https://docs.julialang.org/en/v1/base/reflection/
