@@ -1,10 +1,11 @@
 ---
-date: 2026-12-28T09:00:00+07:00
+date: 2026-12-29T09:00:00+07:00
 title: "Julia Types"
 group: "julia"
 sorts: 25
 terms: "programing"
-owner: Andini Aida Ramadhani
+owner:
+  - "Andini Aida Ramadhani"
 description: "A comprehensive summary of the Julia dynamic type system, covering type annotations, abstract, primitive, composite, union, parametric, and tuple types."
 ---
 
