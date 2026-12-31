@@ -5,7 +5,7 @@ group: "Julia"
 sorts: 4
 terms: "programming"
 owner: Insan Muliananda Hafiizh
-description: "Documentation on Julia Base standard numeric types, booleans, and number formatting functions with five extra examples."
+description: "Dokumentasi mengenai tipe numerik standar, nilai boolean, dan fungsi pemformatan angka di Julia Base, disertai lima contoh tambahan."
 ---
 
 # Julia Numbers
@@ -13,7 +13,7 @@ description: "Documentation on Julia Base standard numeric types, booleans, and 
 ## General
 Halaman **Base Numbers** pada dokumentasi Julia membahas hierarki tipe numerik standar di bawah `Number` (baik tipe abstrak maupun tipe konkret seperti integer, floating-point, boolean, rasional, irasional, dan bilangan kompleks), serta fungsi format data angka seperti `digits`, `digits!`, `bitstring`, dan `parse`.
 
-## Attributes
+## Attribute
 | Tipe / Fungsi | Pengertian |
 |---|---|
 | `Number` | Supertype abstrak induk untuk semua tipe numerik di Julia |
@@ -28,7 +28,7 @@ Halaman **Base Numbers** pada dokumentasi Julia membahas hierarki tipe numerik s
 | `bitstring()` | Mengembalikan representasi bit literal dari tipe primitif dalam urutan big-endian |
 | `parse()` | Mengurai string menjadi tipe data angka tertentu |
 
-## Examples
+## Example
 
 ### 1. Tipe `Integer` dan `isinteger()`
 Pemeriksaan tipe `Integer` dan fungsi `isinteger()` pada nilai integer maupun float.
@@ -125,7 +125,7 @@ Int(0x10)
 **Output:**
 ```text
 16
-``
+```
 
 **3.**
 ```julia
@@ -498,8 +498,10 @@ Integer ukuran tetap (`Int8`-`Int128`, `UInt8`-`UInt128`) dapat mengalami *overf
 ## Specifications
 Mengacu pada dokumentasi standar bahasa Julia (`Base` dan `Core` numeric types, IEEE 754 untuk tipe floating-point biner `Float16`/`Float32`/`Float64`).
 
-## Compatibility
-Didukung pada Julia v1.x (termasuk rilis terbaru seperti v1.13); detail ukuran default `Int` dan `UInt` mengikuti arsitektur mesin (`Sys.WORD_SIZE`, 32-bit atau 64-bit).
+## Compability
+| Lingkungan / Platform | Status Kompatibilitas |
+|---|---|
+| Julia v1.x (termasuk v1.13) | Didukung; detail ukuran default `Int` dan `UInt` mengikuti `Sys.WORD_SIZE` (32-bit atau 64-bit) |
 
-## References
-Julia Documentation - Base Numbers: https://docs.julialang.org/en/v1/base/numbers/
+## Reference
+Julia Documentation - Base Numbers: [https://docs.julialang.org/en/v1/base/numbers/](https://docs.julialang.org/en/v1/base/numbers/)
