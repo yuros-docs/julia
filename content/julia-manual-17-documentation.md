@@ -8,7 +8,6 @@ owner: "Labib Agus Priambodo"
 description: "Guide to writing and accessing Julia's built-in docstrings using Markdown and the @doc macro."
 ---
 
-
 ## General
 Julia menyediakan sistem dokumentasi bawaan yang memungkinkan pengembang paket maupun pengguna untuk mendokumentasikan fungsi, makro, tipe, dan objek lain secara langsung di dalam kode. Dokumentasi ditulis sebagai *docstring*, yaitu string yang diletakkan tepat sebelum objek yang didokumentasikan tanpa baris kosong atau komentar pemisah. Isi *docstring* ditafsirkan sebagai Markdown sehingga mendukung blok kode, daftar, dan persamaan matematika.
 
