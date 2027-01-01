@@ -1,5 +1,5 @@
 ---
-date: 2026-12-27 18:33:00 +0700
+date: 2026-12-27T18:33:00+07:00
 title: Julia Iteration Utilities
 group: Julia Base
 sorts: 15
@@ -9,7 +9,7 @@ description: Getting to know the function of iterators in Julia to process and a
 ---
 ## General
 Iteration Utilities merupakan kumpulan fungsi Julia untuk mengolah data secara berulang. Fungsi ini membantu menggabungkan, mengambil, menyaring, dan mengatur elemen dalam iterator.
-## Attributes
+## Attribute
 ### 1. Stateful
 ```
 julia
